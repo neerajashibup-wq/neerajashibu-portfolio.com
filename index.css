@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* NELUM Brand Palette (from PDF & Lotus Logo) */
+  --nelum-rose: #D4A5A5;
+  --nelum-sage: #8A9E7B;
+  --nelum-gold: #8B6F4E;
+  --nelum-cream: #FDFBF7;
+  --nelum-mauve: #9E7068;
+  --nelum-champagne: #E8DCC4;
+
+  /* Semantic Light Surface Tokens */
+  --surface-canvas: var(--nelum-cream);
+  --surface-elevated: #FFFFFF;
+  --surface-subtle: #F7F2E9;
+  --text-primary: #3D3126;
+  --text-heading: var(--nelum-gold);
+  --text-secondary: #68594A;
+  --text-muted: #7C6B5B;
+  --border-hairline: var(--nelum-champagne);
+  --accent-primary: var(--nelum-mauve);
+  --accent-secondary: var(--nelum-sage);
+  --accent-blush: var(--nelum-rose);
+}
+
+.dark {
+  /* Warm Atelier Dark Theme preserving the NELUM Lotus Palette */
+  --surface-canvas: #161311;
+  --surface-elevated: #201B18;
+  --surface-subtle: #28221E;
+  --text-primary: #F2EAE1;
+  --text-heading: #DEC29F;
+  --text-secondary: #C8B8A7;
+  --text-muted: #A79685;
+  --border-hairline: #393029;
+  --accent-primary: #D4A5A5;
+  --accent-secondary: #9BB08C;
+  --accent-blush: #D4A5A5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-display {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--nelum-mauve);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@keyframes nelum-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-nelum-marquee {
+  display: flex;
+  width: max-content;
+  animation: nelum-marquee 34s linear infinite;
+}
+
+.animate-nelum-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes nelum-silk-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(150%) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(150%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.animate-nelum-sheen {
+  animation: nelum-silk-sheen 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial thin gold divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-hairline) 12%,
+    var(--nelum-gold) 50%,
+    var(--border-hairline) 88%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nelum-champagne);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4A3E35;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nelum-gold);
+}
